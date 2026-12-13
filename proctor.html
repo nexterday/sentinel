@@ -1,0 +1,460 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sentinel — Instructor & Proctor Command Center</title>
+  <style>
+    :root {
+      --bs-body-bg: #f8f9fa;
+      --bs-card-bg: #ffffff;
+      --bs-border-color: #dee2e6;
+      --bs-body-color: #212529;
+      --bs-secondary-color: #6c757d;
+      --bs-primary: #0d6efd;
+      --bs-primary-hover: #0b5ed7;
+      --bs-success: #198754;
+      --bs-success-bg: #d1e7dd;
+      --bs-warning-bg: #fff3cd;
+      --bs-warning-text: #664d03;
+      --bs-danger: #dc3545;
+      --bs-danger-bg: #f8d7da;
+      --bs-danger-text: #842029;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      background-color: var(--bs-body-bg);
+      color: var(--bs-body-color);
+      line-height: 1.5;
+      font-size: 0.92rem;
+    }
+
+    .navbar {
+      background-color: #ffffff;
+      border-bottom: 1px solid var(--bs-border-color);
+      padding: 0.75rem 1.5rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+    }
+    .navbar-brand {
+      font-weight: 600;
+      font-size: 1.05rem;
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+    }
+    .brand-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background-color: var(--bs-primary);
+    }
+
+    .container {
+      max-width: 1280px;
+      margin: 1.5rem auto;
+      padding: 0 1rem;
+    }
+
+    .card {
+      background-color: var(--bs-card-bg);
+      border: 1px solid var(--bs-border-color);
+      border-radius: 0.5rem;
+      box-shadow: 0 0.125rem 0.25rem rgba(0, 0, 0, 0.04);
+      margin-bottom: 1.25rem;
+      overflow: hidden;
+    }
+    .card-header {
+      background-color: #ffffff;
+      border-bottom: 1px solid var(--bs-border-color);
+      padding: 0.85rem 1.25rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      font-weight: 600;
+    }
+    .card-body { padding: 1.25rem; }
+
+    .conn-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      align-items: flex-end;
+    }
+    .field-group {
+      display: flex;
+      flex-direction: column;
+      gap: 0.25rem;
+    }
+    .field-group label {
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--bs-secondary-color);
+    }
+    input[type="text"], input[type="password"], select {
+      padding: 0.42rem 0.75rem;
+      font-size: 0.875rem;
+      border: 1px solid #ced4da;
+      border-radius: 0.375rem;
+      background-color: #ffffff;
+      color: var(--bs-body-color);
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      padding: 0.42rem 0.85rem;
+      font-size: 0.85rem;
+      font-weight: 500;
+      border-radius: 0.375rem;
+      border: 1px solid transparent;
+      cursor: pointer;
+    }
+    .btn-primary { background-color: var(--bs-primary); color: #ffffff; }
+    .btn-primary:hover { background-color: var(--bs-primary-hover); }
+    .btn-outline-secondary { background-color: #ffffff; border-color: #ced4da; color: #495057; }
+    .btn-outline-secondary:hover { background-color: #f8f9fa; }
+    .btn-sm { padding: 0.26rem 0.55rem; font-size: 0.78rem; }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+      gap: 1rem;
+      margin-bottom: 1.25rem;
+    }
+    .stat-card {
+      background: #ffffff;
+      border: 1px solid var(--bs-border-color);
+      border-radius: 0.5rem;
+      padding: 0.95rem 1.15rem;
+    }
+    .stat-label {
+      font-size: 0.78rem;
+      color: var(--bs-secondary-color);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+    }
+    .stat-value {
+      font-size: 1.65rem;
+      font-weight: 700;
+      margin-top: 0.15rem;
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 0.3em 0.6em;
+      font-size: 0.74rem;
+      font-weight: 600;
+      line-height: 1;
+      border-radius: 0.375rem;
+      background-color: #e9ecef;
+      color: #495057;
+    }
+    .badge-success { background-color: var(--bs-success-bg); color: #0f5132; }
+    .badge-warning { background-color: var(--bs-warning-bg); color: var(--bs-warning-text); }
+    .badge-danger  { background-color: var(--bs-danger-bg); color: var(--bs-danger-text); }
+    .badge-primary { background-color: #cfe2ff; color: #084298; }
+
+    .table-wrap { overflow-x: auto; }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.87rem;
+    }
+    th, td {
+      padding: 0.75rem 1rem;
+      text-align: left;
+      border-bottom: 1px solid var(--bs-border-color);
+      vertical-align: middle;
+    }
+    th {
+      background-color: #f8f9fa;
+      font-weight: 600;
+      color: #495057;
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 0.02em;
+    }
+    tbody tr:hover { background-color: #f8f9fa; }
+
+    .action-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.35rem;
+    }
+
+    .footer-note {
+      font-size: 0.78rem;
+      color: var(--bs-secondary-color);
+      text-align: center;
+      margin-top: 1.5rem;
+    }
+  </style>
+</head>
+<body>
+
+  <header class="navbar">
+    <div class="navbar-brand">
+      <span class="brand-dot"></span>
+      <span>Sentinel &mdash; Instructor &amp; Proctor Command Center</span>
+      <span class="badge badge-primary">Bootstrap 5 Light</span>
+    </div>
+    <div style="display:flex; align-items:center; gap:0.75rem;">
+      <span id="poll-indicator" class="badge">Disconnected</span>
+      <span id="last-updated" style="font-size:0.8rem; color:var(--bs-secondary-color);">Never synced</span>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- Connection Bar -->
+    <div class="card">
+      <div class="card-body">
+        <div class="conn-bar">
+          <div class="field-group" style="flex:1; min-width:220px;">
+            <label for="api-url">Backend Receiver Base URL</label>
+            <input type="text" id="api-url" value="http://localhost:3000" placeholder="http://localhost:3000 or http://localhost:8080" />
+          </div>
+          <div class="field-group" style="flex:1; min-width:200px;">
+            <label for="proctor-key">Proctor Key (<code>X-Proctor-Key</code>)</label>
+            <input type="password" id="proctor-key" value="nexterday-proctor-4829" />
+          </div>
+          <div class="field-group">
+            <label for="status-filter">Filter View</label>
+            <select id="status-filter">
+              <option value="all">All Sessions</option>
+              <option value="locked">Paused / Locked Only</option>
+              <option value="active">Active Only</option>
+              <option value="offline">Offline Only</option>
+            </select>
+          </div>
+          <button type="button" id="btn-connect" class="btn btn-primary">Connect &amp; Start Live Poll</button>
+          <button type="button" id="btn-refresh" class="btn btn-outline-secondary">Refresh Now</button>
+        </div>
+        <div id="conn-error" style="color:var(--bs-danger); font-size:0.82rem; margin-top:0.6rem; display:none;"></div>
+      </div>
+    </div>
+
+    <!-- Summary Counters -->
+    <div class="stats-grid">
+      <div class="stat-card">
+        <div class="stat-label">Total Sessions</div>
+        <div class="stat-value" id="stat-total">0</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">Active</div>
+        <div class="stat-value" id="stat-active" style="color:var(--bs-success);">0</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">Paused / Locked</div>
+        <div class="stat-value" id="stat-locked" style="color:var(--bs-danger);">0</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">Offline (&gt;15s)</div>
+        <div class="stat-value" id="stat-offline" style="color:#b45309;">0</div>
+      </div>
+    </div>
+
+    <!-- Live Classroom Roster -->
+    <div class="card">
+      <div class="card-header">
+        <span>Active Assessment Sessions</span>
+        <span style="font-size:0.8rem; font-weight:400; color:var(--bs-secondary-color);">Auto-polling every 3 seconds</span>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Attempt ID</th>
+              <th>Student</th>
+              <th>Status</th>
+              <th>Integrity</th>
+              <th>Latest Event / Notice</th>
+              <th>Last Heartbeat</th>
+              <th>Proctor Actions</th>
+            </tr>
+          </thead>
+          <tbody id="sessions-tbody">
+            <tr>
+              <td colspan="7" style="text-align:center; color:var(--bs-secondary-color); padding:2rem;">
+                Click <strong>Connect &amp; Start Live Poll</strong> to load active sessions from <code>server.js</code> or <code>receiver.php</code>.
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="footer-note">
+      Sentinel Proctor Dashboard &bull; Copyright &copy; 2026 Nexterday (GPL-3.0-or-later)
+    </div>
+  </main>
+
+  <script>
+    let pollTimer = null;
+    let cachedSessions = [];
+
+    const apiUrlInput = document.getElementById('api-url');
+    const proctorKeyInput = document.getElementById('proctor-key');
+    const filterSelect = document.getElementById('status-filter');
+    const pollBadge = document.getElementById('poll-indicator');
+    const lastUpdatedEl = document.getElementById('last-updated');
+    const connErrorEl = document.getElementById('conn-error');
+    const tbody = document.getElementById('sessions-tbody');
+
+    function getBaseUrl() {
+      return apiUrlInput.value.replace(/\/+$/, '');
+    }
+
+    function escapeHtml(str) {
+      return String(str == null ? '' : str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    function formatRelative(tsMs) {
+      if (!tsMs) return '—';
+      const sec = Math.max(0, Math.round((Date.now() - tsMs) / 1000));
+      if (sec < 5) return 'Just now';
+      if (sec < 60) return `${sec}s ago`;
+      return `${Math.floor(sec / 60)}m ${sec % 60}s ago`;
+    }
+
+    async function fetchSessions() {
+      try {
+        const res = await fetch(`${getBaseUrl()}/api/sentinel/proctor/sessions`, {
+          headers: { 'X-Proctor-Key': proctorKeyInput.value }
+        });
+        if (!res.ok) {
+          throw new Error(`HTTP ${res.status} — Check Proctor Key or server status`);
+        }
+        const data = await res.json();
+        cachedSessions = Array.isArray(data.sessions) ? data.sessions : [];
+
+        connErrorEl.style.display = 'none';
+        pollBadge.textContent = 'Connected (3s Poll)';
+        pollBadge.className = 'badge badge-success';
+        lastUpdatedEl.textContent = 'Updated ' + new Date().toLocaleTimeString();
+
+        renderDashboard();
+      } catch (err) {
+        pollBadge.textContent = 'Connection Error';
+        pollBadge.className = 'badge badge-danger';
+        connErrorEl.textContent = err.message;
+        connErrorEl.style.display = 'block';
+      }
+    }
+
+    async function sendProctorAction(attemptId, action) {
+      try {
+        const res = await fetch(`${getBaseUrl()}/api/sentinel/proctor/action`, {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            'X-Proctor-Key': proctorKeyInput.value
+          },
+          body: JSON.stringify({ attemptId, action })
+        });
+        if (!res.ok) {
+          const errData = await res.json().catch(() => ({}));
+          throw new Error(errData.error || `HTTP ${res.status}`);
+        }
+        await fetchSessions();
+      } catch (err) {
+        alert('Action failed: ' + err.message);
+      }
+    }
+
+    function renderDashboard() {
+      const now = Date.now();
+      let total = cachedSessions.length;
+      let activeCount = 0;
+      let lockedCount = 0;
+      let offlineCount = 0;
+
+      const enriched = cachedSessions.map(s => {
+        const isOffline = s.status !== 'submitted' && s.status !== 'released' && (now - (s.lastHeartbeat || 0)) > 15000;
+        if (s.status === 'locked') lockedCount++;
+        else if (isOffline) offlineCount++;
+        else if (s.status === 'active') activeCount++;
+        return Object.assign({}, s, { isOffline });
+      });
+
+      document.getElementById('stat-total').textContent = total;
+      document.getElementById('stat-active').textContent = activeCount;
+      document.getElementById('stat-locked').textContent = lockedCount;
+      document.getElementById('stat-offline').textContent = offlineCount;
+
+      const filter = filterSelect.value;
+      const filtered = enriched.filter(s => {
+        if (filter === 'locked') return s.status === 'locked';
+        if (filter === 'active') return s.status === 'active' && !s.isOffline;
+        if (filter === 'offline') return s.isOffline;
+        return true;
+      });
+
+      if (filtered.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="7" style="text-align:center; color:var(--bs-secondary-color); padding:1.75rem;">No sessions match the selected filter.</td></tr>`;
+        return;
+      }
+
+      tbody.innerHTML = filtered.map(s => {
+        let badgeHtml = `<span class="badge badge-success">Active</span>`;
+        if (s.status === 'locked') {
+          badgeHtml = `<span class="badge badge-danger">Paused / Locked</span>`;
+        } else if (s.status === 'submitted') {
+          badgeHtml = `<span class="badge badge-primary">Submitted</span>`;
+        } else if (s.status === 'released') {
+          badgeHtml = `<span class="badge">Released</span>`;
+        } else if (s.isOffline) {
+          badgeHtml = `<span class="badge badge-warning">Offline</span>`;
+        }
+
+        const scoreColor = s.integrityScore >= 80 ? 'var(--bs-success)' : s.integrityScore >= 50 ? '#b45309' : 'var(--bs-danger)';
+        const vmTag = s.vmWaived ? ' <span class="badge badge-primary">VM Waived</span>' : '';
+        const latestNotice = s.lockReason || (s.lastEventType ? s.lastEventType : 'No incidents');
+
+        return `
+          <tr>
+            <td><strong>${escapeHtml(s.attemptId)}</strong></td>
+            <td>${escapeHtml(s.studentId)}${vmTag}</td>
+            <td>${badgeHtml}</td>
+            <td><strong style="color:${scoreColor};">${Number(s.integrityScore ?? 100)}%</strong></td>
+            <td><span style="font-size:0.82rem;">${escapeHtml(latestNotice)}</span></td>
+            <td>${formatRelative(s.lastHeartbeat)}</td>
+            <td>
+              <div class="action-group">
+                <button type="button" class="btn btn-primary btn-sm" onclick="sendProctorAction('${escapeHtml(s.attemptId)}', 'unlock')">Unlock</button>
+                <button type="button" class="btn btn-outline-secondary btn-sm" onclick="sendProctorAction('${escapeHtml(s.attemptId)}', 'dismiss_false_positive')">False Positive</button>
+                <button type="button" class="btn btn-outline-secondary btn-sm" onclick="sendProctorAction('${escapeHtml(s.attemptId)}', 'waive_vm')">Waive VM</button>
+                <button type="button" class="btn btn-outline-secondary btn-sm" onclick="sendProctorAction('${escapeHtml(s.attemptId)}', 'release_session')">Release Crash</button>
+              </div>
+            </td>
+          </tr>
+        `;
+      }).join('');
+    }
+
+    document.getElementById('btn-connect').addEventListener('click', () => {
+      if (pollTimer) clearInterval(pollTimer);
+      fetchSessions();
+      pollTimer = setInterval(fetchSessions, 3000);
+    });
+
+    document.getElementById('btn-refresh').addEventListener('click', fetchSessions);
+    filterSelect.addEventListener('change', renderDashboard);
+  </script>
+</body>
+</html>
