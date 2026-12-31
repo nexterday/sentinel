@@ -1,0 +1,103 @@
+# Sentinel: reference
+
+## Files
+
+| File | Content |
+|:--|:--|
+| `sentinel.js` | The script for the quiz page, without dependencies |
+| `sentinel-demo.html` | Demonstration in one file, without a server |
+| `exam-client.html` | Example of a quiz page connected to a server |
+| `proctor.html` | Page for teachers: list of attempts, unlock and release |
+| `server.js` | Server in Node.js, keeps its data in memory |
+| `receiver.php` | Server in PHP 8 with SQLite, creates `sentinel_telemetry.sqlite` |
+| `schema.sql` | The tables of the SQLite database |
+| `setup.sh`, `Makefile` | Start the servers for a local trial |
+
+## Start
+
+| Command | Starts |
+|:--|:--|
+| `./setup.sh node` or `make node` | `server.js` on port 3000 and a web server for the pages on port 8000 |
+| `./setup.sh php` or `make php` | `receiver.php` on port 8080, which also serves the pages |
+| `./setup.sh sandbox` or `make sandbox` | Only the web server for the pages |
+| `make clean` | Deletes the SQLite database |
+
+Set `PROCTOR_KEY` to a key of your own. Without it, the servers use a key that is public in the source code. Enter the address of the server
+and the key in `proctor.html`, and the address of the server in `exam-client.html`.
+
+These servers are made for local trials. Do not put them on the internet as they are.
+
+## Add the script to a page
+
+```html
+<script src="sentinel.js"></script>
+<script>
+  const sentinel = new Sentinel({
+    tier: 2,
+    onEvent: (evt) => console.log('[Sentinel]', evt),
+    onHeartbeat: (state) => { /* send to /api/sentinel/heartbeat */ },
+    onSubmitRequest: () => document.getElementById('exam-form').submit()
+  });
+
+  async function launchExam() {
+    const check = await sentinel.preflight();
+    if (!check.passed) {
+      alert('Environment check failed: ' + check.warnings.join(', '));
+      return;
+    }
+    await sentinel.start();
+  }
+</script>
+```
+
+Call `launchExam()` from a click, because browsers allow full screen only then.
+
+## Options
+
+| Option | Default | Meaning |
+|:--|:--|:--|
+| `tier` | `2` | `1` records only, `2` warns and then locks, `3` locks at once |
+| `gracePeriodSeconds` | `5` | Time to return in tier 2 |
+| `heartbeatIntervalMs` | `5000` | Time between two calls of `onHeartbeat` |
+| `enforceFullscreen` | `true` | Ask for full screen and notice when it ends |
+| `enforceSingleSession` | `true` | Lock when the quiz is open in a second tab |
+| `detectVM` | `true` | Look for signs of a virtual machine |
+| `aiDefense` | `true` | Remove foreign overlays, block copy and paste, watch the typing rhythm |
+| `probeExtensions` | `true` | Look for known browser extensions |
+| `extensionSignatures` | five extensions | List of extensions to look for |
+| `obfuscateTextSelector` | none | Questions that get hidden decoy text |
+| `promptCanaryText` | none | Hidden text that can turn up in a copied answer |
+| `roomPin` | none | PIN to unlock on the page. It can be read in the source of the page |
+| `onEvent`, `onHeartbeat`, `onLock`, `onUnlock`, `onSubmitRequest` | none | Functions of your page |
+
+## Signs and their limits
+
+| Sign | How it is found | Limit |
+|:--|:--|:--|
+| Second screen | `screen.isExtended` | Not every browser reports it |
+| Virtual machine | Name of the graphics driver, `navigator.webdriver` | Thin clients and software drivers look the same. A teacher can waive it |
+| Extension | Request for a known file of the extension | Only the listed ones, and only if the extension allows the request |
+| Overlay | New elements with a shadow root, an unknown tag or a very high position | Closed shadow roots are not seen. Harmless tools can be removed |
+| Automatic typing | 25 keystrokes in a very even rhythm | An uneven rhythm is not noticed |
+| Window left | Focus, visibility, full screen and window width | A second device is not noticed |
+
+Only a second screen stops the check before the start. The other signs are warnings. Questions with H5P, GeoGebra or Desmos may use full
+screen of their own without a lock.
+
+Each sign lowers a score that begins at 100. The points are fixed in the script and are not based on a study.
+
+## Web interface
+
+Both servers offer the same addresses.
+
+| Method | Address | Access | Purpose |
+|:--|:--|:--|:--|
+| `POST` | `/api/sentinel/session/bind` | session token | Ties an attempt to one browser. Another one gets the status 409 |
+| `POST` | `/api/sentinel/event` | session token | Records an event. `SESSION_LOCKED` locks the attempt on the server |
+| `POST` | `/api/sentinel/heartbeat` | session token | Reports that the page is open, and returns a pending unlock |
+| `POST` | `/api/sentinel/submit` | session token | Status 423 while locked, except with `isFinalSubmit: true` |
+| `GET` | `/api/sentinel/proctor/sessions` | `X-Proctor-Key` | Lists the attempts |
+| `POST` | `/api/sentinel/proctor/action` | `X-Proctor-Key` | `unlock`, `dismiss_false_positive`, `waive_vm` or `release_session` |
+
+`release_session` frees an attempt after a crash, so the student can go on with another device. A wrong or missing token gets the status 409, a
+wrong key 401.
