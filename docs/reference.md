@@ -9,7 +9,7 @@
 | `exam-client.html` | Example of a quiz page connected to a server |
 | `proctor.html` | Page for teachers: list of attempts, unlock and release |
 | `server.js` | Server in Node.js, keeps its data in memory |
-| `receiver.php` | Server in PHP 8 with SQLite, creates `sentinel_telemetry.sqlite` |
+| `receiver.php` | Server in PHP 8 with SQLite, creates its database outside of this folder |
 | `schema.sql` | The tables of the SQLite database |
 | `setup.sh`, `Makefile` | Start the servers for a local trial |
 
@@ -20,10 +20,13 @@
 | `./setup.sh node` or `make node` | `server.js` on port 3000 and a web server for the pages on port 8000 |
 | `./setup.sh php` or `make php` | `receiver.php` on port 8080, which also serves the pages |
 | `./setup.sh sandbox` or `make sandbox` | Only the web server for the pages |
-| `make clean` | Deletes the SQLite database |
+| `make clean` | Deletes a database that an earlier version left in this folder |
 
-Set `PROCTOR_KEY` to a key of your own. Without it, the servers use a key that is public in the source code. Enter the address of the server
+There is no default key. `setup.sh` prints a new one at every start, unless you set `PROCTOR_KEY` yourself. Enter the address of the server
 and the key in `proctor.html`, and the address of the server in `exam-client.html`.
+
+The database of the PHP version lies in the temporary folder of the system. `SENTINEL_DB` sets another path; choose one that no web server
+publishes. The Node.js version accepts only calls from the same computer, unless `HOST` is set.
 
 These servers are made for local trials. Do not put them on the internet as they are.
 

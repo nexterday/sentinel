@@ -47,8 +47,8 @@ before you use it with students.
 
 To see it work, open `sentinel-demo.html` in Chrome, Edge or Firefox. The demo PIN is `4829`.
 
-To try it with a teacher page, you need Node.js, and Python 3 for the local web server. Choose a key of your own, because the one in the
-source code is public.
+To try it with a teacher page, you need Node.js, and Python 3 for the local web server. Choose a key of your own; without
+one, the script makes a new key and shows it.
 
 ```bash
 PROCTOR_KEY="your-own-key" ./setup.sh node

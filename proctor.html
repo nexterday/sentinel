@@ -227,7 +227,7 @@
           </div>
           <div class="field-group" style="flex:1; min-width:200px;">
             <label for="proctor-key">Proctor Key (<code>X-Proctor-Key</code>)</label>
-            <input type="password" id="proctor-key" value="nexterday-proctor-4829" />
+            <input type="password" id="proctor-key" value="" placeholder="Your PROCTOR_KEY" autocomplete="off" />
           </div>
           <div class="field-group">
             <label for="status-filter">Filter View</label>
@@ -436,16 +436,22 @@
             <td>${formatRelative(s.lastHeartbeat)}</td>
             <td>
               <div class="action-group">
-                <button type="button" class="btn btn-primary btn-sm" onclick="sendProctorAction('${escapeHtml(s.attemptId)}', 'unlock')">Unlock</button>
-                <button type="button" class="btn btn-outline-secondary btn-sm" onclick="sendProctorAction('${escapeHtml(s.attemptId)}', 'dismiss_false_positive')">False Positive</button>
-                <button type="button" class="btn btn-outline-secondary btn-sm" onclick="sendProctorAction('${escapeHtml(s.attemptId)}', 'waive_vm')">Waive VM</button>
-                <button type="button" class="btn btn-outline-secondary btn-sm" onclick="sendProctorAction('${escapeHtml(s.attemptId)}', 'release_session')">Release Crash</button>
+                <button type="button" class="btn btn-primary btn-sm" data-attempt="${escapeHtml(s.attemptId)}" data-action="unlock">Unlock</button>
+                <button type="button" class="btn btn-outline-secondary btn-sm" data-attempt="${escapeHtml(s.attemptId)}" data-action="dismiss_false_positive">False Positive</button>
+                <button type="button" class="btn btn-outline-secondary btn-sm" data-attempt="${escapeHtml(s.attemptId)}" data-action="waive_vm">Waive VM</button>
+                <button type="button" class="btn btn-outline-secondary btn-sm" data-attempt="${escapeHtml(s.attemptId)}" data-action="release_session">Release Crash</button>
               </div>
             </td>
           </tr>
         `;
       }).join('');
     }
+
+    // The attempt id comes from the student's browser. It is read as data here and never becomes part of a script.
+    tbody.addEventListener('click', (event) => {
+      const button = event.target.closest('button[data-action]');
+      if (button) sendProctorAction(button.dataset.attempt, button.dataset.action);
+    });
 
     document.getElementById('btn-connect').addEventListener('click', () => {
       if (pollTimer) clearInterval(pollTimer);
