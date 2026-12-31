@@ -2,7 +2,7 @@
 # Copyright (C) 2026 Nexterday (https://github.com/nexterday)
 # License: GNU General Public License v3.0 or later (GPL-3.0-or-later)
 
-PROCTOR_KEY ?= nexterday-proctor-4829
+PROCTOR_KEY ?=
 STATIC_PORT ?= 8000
 NODE_PORT   ?= 3000
 PHP_PORT    ?= 8080

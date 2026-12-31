@@ -1,6 +1,6 @@
 /**
  * Sentinel — Zero-Dependency Node.js Telemetry & Proctor Receiver
- * Run with: PROCTOR_KEY="nexterday-proctor-4829" node server.js
+ * Run with: PROCTOR_KEY="your-own-key" node server.js
  *
  * Copyright (C) 2026 Nexterday (https://github.com/nexterday)
  * License: GNU General Public License v3.0 or later (GPL-3.0-or-later)
@@ -11,7 +11,14 @@ const http = require('http');
 const crypto = require('crypto');
 
 const PORT = parseInt(process.env.PORT || '3000', 10);
-const PROCTOR_KEY = process.env.PROCTOR_KEY || 'nexterday-proctor-4829';
+// Only this computer can reach the server, unless HOST is set.
+const HOST = process.env.HOST || '127.0.0.1';
+const PROCTOR_KEY = process.env.PROCTOR_KEY || '';
+
+if (!PROCTOR_KEY) {
+  console.error('[Sentinel] Set PROCTOR_KEY to a key of your own. There is no default key.');
+  process.exit(1);
+}
 
 const sessions = new Map();
 const auditEvents = [];
@@ -55,7 +62,7 @@ function parseBody(req) {
 
 function isProctorAuthorized(req) {
   const provided = req.headers['x-proctor-key'] || '';
-  return provided.length > 0 && provided === PROCTOR_KEY;
+  return crypto.timingSafeEqual(Buffer.from(hashToken(provided)), Buffer.from(hashToken(PROCTOR_KEY)));
 }
 
 const server = http.createServer(async (req, res) => {
@@ -277,6 +284,6 @@ const server = http.createServer(async (req, res) => {
   }
 });
 
-server.listen(PORT, () => {
-  console.log(`[Sentinel] Node.js receiver listening on http://localhost:${PORT}`);
+server.listen(PORT, HOST, () => {
+  console.log(`[Sentinel] Node.js receiver listening on http://${HOST}:${PORT}`);
 });

@@ -6,7 +6,8 @@
 set -euo pipefail
 
 MODE="${1:-node}"
-PROCTOR_KEY="${PROCTOR_KEY:-nexterday-proctor-4829}"
+# A new key for every start, unless you set one.
+PROCTOR_KEY="${PROCTOR_KEY:-$(od -An -N12 -tx1 /dev/urandom | tr -d ' \n')}"
 STATIC_PORT="${STATIC_PORT:-8000}"
 NODE_PORT="${NODE_PORT:-3000}"
 PHP_PORT="${PHP_PORT:-8080}"
@@ -26,15 +27,19 @@ cleanup() {
 
 trap cleanup INT TERM EXIT
 
+# Serves copies of the four pages to this computer only, never the folder itself.
 start_static_server() {
+  local pages
+  pages="$(mktemp -d)"
+  cp exam-client.html proctor.html sentinel-demo.html sentinel.js "$pages/"
   if command -v python3 >/dev/null 2>&1; then
-    python3 -m http.server "$STATIC_PORT" >/dev/null 2>&1 &
+    python3 -m http.server "$STATIC_PORT" --bind 127.0.0.1 --directory "$pages" >/dev/null 2>&1 &
     PIDS+=($!)
   elif command -v npx >/dev/null 2>&1; then
-    npx --yes serve . -l "$STATIC_PORT" >/dev/null 2>&1 &
+    npx --yes serve "$pages" -l "tcp://127.0.0.1:${STATIC_PORT}" >/dev/null 2>&1 &
     PIDS+=($!)
   elif command -v php >/dev/null 2>&1; then
-    php -S "localhost:${STATIC_PORT}" >/dev/null 2>&1 &
+    php -S "localhost:${STATIC_PORT}" -t "$pages" >/dev/null 2>&1 &
     PIDS+=($!)
   else
     echo "[Sentinel] Error: python3, npx, or php is required to serve static HTML files."

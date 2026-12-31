@@ -329,10 +329,16 @@
       const time = new Date().toLocaleTimeString();
       const row = document.createElement('div');
       row.className = 'log-entry';
-      const detail = detailObj && Object.keys(detailObj).length
-        ? ' &mdash; <span>' + JSON.stringify(detailObj) + '</span>'
-        : '';
-      row.innerHTML = `<span class="log-time">[${time}]</span> <span class="log-type">${type}</span>${detail}`;
+      const part = (className, text) => {
+        const span = document.createElement('span');
+        span.className = className;
+        span.textContent = text;
+        return span;
+      };
+      row.append(part('log-time', `[${time}]`), ' ', part('log-type', type));
+      if (detailObj && Object.keys(detailObj).length) {
+        row.append(' \u2014 ', part('', JSON.stringify(detailObj)));
+      }
       logBox.prepend(row);
 
       if (sentinel) {

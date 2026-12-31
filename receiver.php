@@ -1,7 +1,8 @@
 <?php
 /**
  * Sentinel — Zero-Dependency PHP 8+ (SQLite PDO) Telemetry & Proctor Receiver
- * Run with: PROCTOR_KEY="nexterday-proctor-4829" php -S localhost:8080 receiver.php
+ * Run with: PROCTOR_KEY="your-own-key" php -S localhost:8080 receiver.php
+ * The database is created outside of this folder, see SENTINEL_DB below.
  *
  * Copyright (C) 2026 Nexterday (https://github.com/nexterday)
  * License: GNU General Public License v3.0 or later (GPL-3.0-or-later)
@@ -19,16 +20,17 @@ if ($_SERVER['REQUEST_METHOD'] === 'OPTIONS') {
 
 $uriPath = parse_url($_SERVER['REQUEST_URI'] ?? '/', PHP_URL_PATH) ?: '/';
 
-// Serve static files when run with PHP's built-in CLI server
-if (php_sapi_name() === 'cli-server' && strpos($uriPath, '/api/sentinel/') !== 0) {
-    $filePath = __DIR__ . $uriPath;
-    if ($uriPath !== '/' && is_file($filePath)) {
-        return false;
-    }
+// PHP's built-in server hands out only these pages. Everything else in this folder stays private.
+const PUBLIC_FILES = ['/exam-client.html', '/proctor.html', '/sentinel-demo.html', '/sentinel.js'];
+if (php_sapi_name() === 'cli-server' && in_array($uriPath, PUBLIC_FILES, true)) {
+    return false;
 }
 
-$proctorKey = getenv('PROCTOR_KEY') ?: 'nexterday-proctor-4829';
-$dbPath = __DIR__ . '/sentinel_telemetry.sqlite';
+// There is no default key. Without a key of your own, the teacher functions are refused.
+$proctorKey = (string)getenv('PROCTOR_KEY');
+// The database holds names and events of students, so it must not lie in a folder that a web server publishes.
+$dbPath = getenv('SENTINEL_DB') ?: sys_get_temp_dir() . '/sentinel_telemetry.sqlite';
+umask(0077);
 
 function sendJson(int $status, array $payload): void {
     http_response_code($status);
@@ -51,7 +53,7 @@ function getJsonBody(): array {
 
 function isProctorAuthorized(string $expectedKey): bool {
     $provided = $_SERVER['HTTP_X_PROCTOR_KEY'] ?? '';
-    return $provided !== '' && hash_equals($expectedKey, $provided);
+    return $expectedKey !== '' && $provided !== '' && hash_equals($expectedKey, $provided);
 }
 
 try {
@@ -83,7 +85,8 @@ try {
         );
     ");
 } catch (Throwable $e) {
-    sendJson(500, ['error' => 'Database initialization failed: ' . $e->getMessage()]);
+    error_log('[Sentinel] ' . $e->getMessage());
+    sendJson(500, ['error' => 'Database initialization failed']);
 }
 
 $method = $_SERVER['REQUEST_METHOD'];
@@ -384,7 +387,7 @@ if ($method === 'POST' && $uriPath === '/api/sentinel/proctor/action') {
             break;
 
         default:
-            sendJson(400, ['error' => 'Unsupported action: ' + $action]);
+            sendJson(400, ['error' => 'Unsupported action: ' . $action]);
     }
 
     $log = $pdo->prepare('INSERT INTO sentinel_events (attempt_id, event_type, payload_json, created_at) VALUES (:id, :t, :p, :c)');
