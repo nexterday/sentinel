@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 332" role="img" aria-labelledby="t">
+<title id="t">An attempt is active, then warned when the student leaves the page, and active again when the student returns. It is locked when five seconds are over. A teacher can allow a locked student to go on. Submitting is possible from every state.</title>
+<g font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,'DejaVu Sans Mono',monospace">
+<rect x="2" y="84" width="200" height="92" fill="none" stroke="#8c959f" stroke-width="1.6"/>
+<rect x="16" y="72" width="78" height="24" fill="#ffffff"/>
+<text x="24" y="90" font-size="17" font-weight="700" fill="#1f2328" text-anchor="start" xml:space="preserve">active</text>
+<text x="24" y="138" font-size="17" font-weight="400" fill="#1f2328" text-anchor="start" xml:space="preserve">quiz is open</text>
+<rect x="350" y="84" width="200" height="92" fill="none" stroke="#8c959f" stroke-width="1.6"/>
+<rect x="364" y="72" width="78" height="24" fill="#ffffff"/>
+<text x="372" y="90" font-size="17" font-weight="700" fill="#1f2328" text-anchor="start" xml:space="preserve">warned</text>
+<text x="372" y="138" font-size="17" font-weight="400" fill="#1f2328" text-anchor="start" xml:space="preserve">5 seconds left</text>
+<rect x="698" y="84" width="200" height="92" fill="none" stroke="#b42318" stroke-width="1.6"/>
+<rect x="712" y="72" width="78" height="24" fill="#ffffff"/>
+<text x="720" y="90" font-size="17" font-weight="700" fill="#b42318" text-anchor="start" xml:space="preserve">locked</text>
+<text x="720" y="138" font-size="17" font-weight="400" fill="#1f2328" text-anchor="start" xml:space="preserve">quiz is paused</text>
+<path d="M212 116H329" fill="none" stroke="#1f2328" stroke-width="2.4" stroke-dasharray="9 6"/>
+<path d="M340 116l-12-6v12z" fill="#1f2328"/>
+<text x="276.0" y="100" font-size="15" font-weight="700" fill="#1f2328" text-anchor="middle" xml:space="preserve">leaves page</text>
+<path d="M340 146H223" fill="none" stroke="#1f2328" stroke-width="2.4" stroke-dasharray="9 6"/>
+<path d="M212 146l12-6v12z" fill="#1f2328"/>
+<text x="276.0" y="174" font-size="15" font-weight="700" fill="#1f2328" text-anchor="middle" xml:space="preserve">returns</text>
+<path d="M560 130H677" fill="none" stroke="#b42318" stroke-width="2.4" stroke-dasharray="9 6"/>
+<path d="M688 130l-12-6v12z" fill="#b42318"/>
+<text x="624.0" y="114" font-size="15" font-weight="700" fill="#b42318" text-anchor="middle" xml:space="preserve">time is up</text>
+<path d="M850 74V36H150V63" fill="none" stroke="#1f2328" stroke-width="2.4" stroke-dasharray="9 6"/>
+<path d="M150 74l-6-12h12z" fill="#1f2328"/>
+<text x="500" y="24" font-size="15" font-weight="700" fill="#1f2328" text-anchor="middle" xml:space="preserve">a teacher allows it</text>
+<path d="M102 186V239" fill="none" stroke="#0f766e" stroke-width="2.4" stroke-dasharray="9 6"/>
+<path d="M102 250l-6 -12h12z" fill="#0f766e"/>
+<path d="M450 186V239" fill="none" stroke="#0f766e" stroke-width="2.4" stroke-dasharray="9 6"/>
+<path d="M450 250l-6 -12h12z" fill="#0f766e"/>
+<path d="M798 186V239" fill="none" stroke="#0f766e" stroke-width="2.4" stroke-dasharray="9 6"/>
+<path d="M798 250l-6 -12h12z" fill="#0f766e"/>
+<rect x="2" y="260" width="896" height="62" fill="none" stroke="#0f766e" stroke-width="1.6"/>
+<text x="450" y="297" font-size="17" font-weight="700" fill="#0f766e" text-anchor="middle" xml:space="preserve">submitting is always possible</text>
+</g>
+</svg>
