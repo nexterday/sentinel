@@ -12,18 +12,13 @@ the student's computer.
 > * **Do not use Sentinel for high-stakes, summative or certification exams** where strict isolation of the computer is required.
 > * It is meant for classroom quizzes with low to medium stakes, on students' own devices or Chromebooks, where installing software is impractical.
 
-![Figure 1. An attempt is active, then warned when the student leaves the page, then locked after five seconds. A proctor can allow the student to go on. Submitting is possible from every state.](docs/images/figure-1.svg)
+<picture><source media="(prefers-color-scheme: dark)" srcset="docs/images/figure-1-dark.svg"><img src="docs/images/figure-1-light.svg" width="100%" alt="Figure 1. An attempt is active, then warned when the student leaves the page, and active again when the student returns. It is locked when five seconds are over. A teacher can allow a locked student to go on. Submitting is possible from every state."></picture>
 
 *Figure 1. A locked student can always submit. Only the way back into the quiz needs a teacher.*
 
 ## Design
 
-| Decision | Reason | Cost |
-|:--|:--|:--|
-| Work in the browser only | No installation | A skilled student can switch it off |
-| Warn before locking | Some interruptions are harmless | Five seconds away remain possible |
-| Always accept the final submission | A false alarm must not cost a grade | A locked student can still hand in |
-| Let a teacher undo every lock | The signs are uncertain | Somebody has to watch during the quiz |
+<picture><source media="(prefers-color-scheme: dark)" srcset="docs/images/table-design-dark.svg"><img src="docs/images/table-design-light.svg" width="100%" alt="Design decisions. Sentinel works in the browser only, so there is no installation; a skilled student can switch it off. It warns before locking, because some interruptions are harmless; five seconds away remain possible. It always accepts the final submission, because a false alarm must not cost a grade; a locked student can still hand in. A teacher can undo every lock, because the signs are uncertain; somebody has to watch during the quiz."></picture>
 
 The warning is the middle one of three levels. The others only record events, or lock at once. A second tab with the quiz is always
 locked at once.

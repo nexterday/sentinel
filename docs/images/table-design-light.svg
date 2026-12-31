@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 336" role="img" aria-labelledby="t">
+<title id="t">Design decisions. Sentinel works in the browser only, so there is no installation; a skilled student can switch it off. It warns before locking, because some interruptions are harmless; five seconds away remain possible. It always accepts the final submission, because a false alarm must not cost a grade; a locked student can still hand in. A teacher can undo every lock, because the signs are uncertain; somebody has to watch during the quiz.</title>
+<g font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,'DejaVu Sans Mono',monospace">
+<rect x="2" y="16" width="896" height="316" fill="none" stroke="#8c959f" stroke-width="1.6"/>
+<rect x="16" y="4" width="78" height="24" fill="#ffffff"/>
+<text x="24" y="22" font-size="17" font-weight="700" fill="#1f2328" text-anchor="start" xml:space="preserve">design</text>
+<text x="24" y="62" font-size="17" font-weight="700" fill="#0f766e" text-anchor="start" xml:space="preserve">decision</text>
+<text x="324" y="62" font-size="17" font-weight="700" fill="#0f766e" text-anchor="start" xml:space="preserve">reason</text>
+<text x="614" y="62" font-size="17" font-weight="700" fill="#0f766e" text-anchor="start" xml:space="preserve">cost</text>
+<path d="M24 78H876" fill="none" stroke="#8c959f" stroke-width="2" stroke-dasharray="2 6"/>
+<text x="24" y="104" font-size="17" font-weight="700" fill="#1f2328" text-anchor="start" xml:space="preserve">Work in the browser only</text>
+<text x="324" y="104" font-size="17" font-weight="400" fill="#1f2328" text-anchor="start" xml:space="preserve">No installation</text>
+<text x="614" y="104" font-size="17" font-weight="400" fill="#59636e" text-anchor="start" xml:space="preserve">A skilled student can</text>
+<text x="614" y="126" font-size="17" font-weight="400" fill="#59636e" text-anchor="start" xml:space="preserve">switch it off</text>
+<path d="M24 140H876" fill="none" stroke="#8c959f" stroke-width="2" stroke-dasharray="2 6"/>
+<text x="24" y="166" font-size="17" font-weight="700" fill="#1f2328" text-anchor="start" xml:space="preserve">Warn before locking</text>
+<text x="324" y="166" font-size="17" font-weight="400" fill="#1f2328" text-anchor="start" xml:space="preserve">Some interruptions</text>
+<text x="324" y="188" font-size="17" font-weight="400" fill="#1f2328" text-anchor="start" xml:space="preserve">are harmless</text>
+<text x="614" y="166" font-size="17" font-weight="400" fill="#59636e" text-anchor="start" xml:space="preserve">Five seconds away</text>
+<text x="614" y="188" font-size="17" font-weight="400" fill="#59636e" text-anchor="start" xml:space="preserve">remain possible</text>
+<path d="M24 202H876" fill="none" stroke="#8c959f" stroke-width="2" stroke-dasharray="2 6"/>
+<text x="24" y="228" font-size="17" font-weight="700" fill="#1f2328" text-anchor="start" xml:space="preserve">Always accept the</text>
+<text x="24" y="250" font-size="17" font-weight="700" fill="#1f2328" text-anchor="start" xml:space="preserve">final submission</text>
+<text x="324" y="228" font-size="17" font-weight="400" fill="#1f2328" text-anchor="start" xml:space="preserve">A false alarm must not</text>
+<text x="324" y="250" font-size="17" font-weight="400" fill="#1f2328" text-anchor="start" xml:space="preserve">cost a grade</text>
+<text x="614" y="228" font-size="17" font-weight="400" fill="#59636e" text-anchor="start" xml:space="preserve">A locked student can</text>
+<text x="614" y="250" font-size="17" font-weight="400" fill="#59636e" text-anchor="start" xml:space="preserve">still hand in</text>
+<path d="M24 264H876" fill="none" stroke="#8c959f" stroke-width="2" stroke-dasharray="2 6"/>
+<text x="24" y="290" font-size="17" font-weight="700" fill="#1f2328" text-anchor="start" xml:space="preserve">Let a teacher</text>
+<text x="24" y="312" font-size="17" font-weight="700" fill="#1f2328" text-anchor="start" xml:space="preserve">undo every lock</text>
+<text x="324" y="290" font-size="17" font-weight="400" fill="#1f2328" text-anchor="start" xml:space="preserve">The signs are uncertain</text>
+<text x="614" y="290" font-size="17" font-weight="400" fill="#59636e" text-anchor="start" xml:space="preserve">Somebody has to watch</text>
+<text x="614" y="312" font-size="17" font-weight="400" fill="#59636e" text-anchor="start" xml:space="preserve">during the quiz</text>
+</g>
+</svg>
