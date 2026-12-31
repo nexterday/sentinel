@@ -73,6 +73,19 @@ Call `launchExam()` from a click, because browsers allow full screen only then.
 | `roomPin` | none | PIN to unlock on the page. It can be read in the source of the page |
 | `onEvent`, `onHeartbeat`, `onLock`, `onUnlock`, `onSubmitRequest` | none | Functions of your page |
 
+## States and levels
+
+<picture><source media="(prefers-color-scheme: dark)" srcset="images/figure-1-dark.svg"><img src="images/figure-1-light.svg" width="100%" alt="Figure 1. An attempt is active, then warned when the student leaves the page, and active again when the student returns. It is locked when five seconds are over. A teacher can allow a locked student to go on. Submitting is possible from every state."></picture>
+
+*A locked student can always submit. Only the way back into the quiz needs a teacher.*
+
+The warning is the middle one of three levels, set with `tier`. The others only record events, or lock at once. A second tab with the quiz is
+always locked at once.
+
+## Design
+
+<picture><source media="(prefers-color-scheme: dark)" srcset="images/table-design-dark.svg"><img src="images/table-design-light.svg" width="100%" alt="Design decisions. Sentinel works in the browser only, so there is no installation; a skilled student can switch it off. It warns before locking, because some interruptions are harmless; five seconds away remain possible. It always accepts the final submission, because a false alarm must not cost a grade; a locked student can still hand in. A teacher can undo every lock, because the signs are uncertain; somebody has to watch during the quiz."></picture>
+
 ## Signs and their limits
 
 | Sign | How it is found | Limit |
