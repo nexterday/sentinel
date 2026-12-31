@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 254" role="img" aria-labelledby="t">
+<title id="t">A student opens another window during an online quiz. On an ordinary quiz page the teacher does not notice. With Sentinel, the page of the teacher shows that the quiz of Maya is paused.</title>
+<g font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,'DejaVu Sans Mono',monospace">
+<rect x="2" y="16" width="436" height="232" fill="none" stroke="#6e7681" stroke-width="1.6"/>
+<rect x="16" y="4" width="232" height="24" fill="#0d1117"/>
+<text x="24" y="22" font-size="17" font-weight="700" fill="#e6edf3" text-anchor="start" xml:space="preserve">an ordinary quiz page</text>
+<text x="117.0" y="64" font-size="14" font-weight="400" fill="#9198a1" text-anchor="middle" xml:space="preserve">student</text>
+<rect x="42" y="74" width="150" height="84" rx="5" fill="none" stroke="#6e7681" stroke-width="2.4"/>
+<path d="M117.0 158v10M95.0 169h44" fill="none" stroke="#6e7681" stroke-width="2.4"/>
+<path d="M54 90h108" fill="none" stroke="#6e7681" stroke-width="3"/>
+<path d="M54 107h75" fill="none" stroke="#6e7681" stroke-width="3"/>
+<path d="M54 124h93" fill="none" stroke="#6e7681" stroke-width="3"/>
+<path d="M54 141h60" fill="none" stroke="#6e7681" stroke-width="3"/>
+<rect x="72" y="94" width="112" height="56" fill="#0d1117" stroke="#ff9b8f" stroke-width="2.4"/>
+<path d="M72 107h112" fill="none" stroke="#ff9b8f" stroke-width="2.4"/>
+<text x="128.0" y="132" font-size="14" font-weight="700" fill="#ff9b8f" text-anchor="middle" xml:space="preserve">other</text>
+<text x="335" y="64" font-size="14" font-weight="400" fill="#9198a1" text-anchor="middle" xml:space="preserve">teacher</text>
+<rect x="280" y="74" width="110" height="84" rx="3" fill="none" stroke="#6e7681" stroke-width="2" stroke-dasharray="4 5"/>
+<text x="335" y="124" font-size="24" font-weight="700" fill="#ff9b8f" text-anchor="middle" xml:space="preserve">?</text>
+<text x="24" y="224" font-size="16" font-weight="400" fill="#e6edf3" text-anchor="start" xml:space="preserve">The teacher does not notice.</text>
+<rect x="462" y="16" width="436" height="232" fill="none" stroke="#5eead4" stroke-width="1.6"/>
+<rect x="476" y="4" width="150" height="24" fill="#0d1117"/>
+<text x="484" y="22" font-size="17" font-weight="700" fill="#5eead4" text-anchor="start" xml:space="preserve">with Sentinel</text>
+<text x="577.0" y="64" font-size="14" font-weight="400" fill="#9198a1" text-anchor="middle" xml:space="preserve">student</text>
+<rect x="502" y="74" width="150" height="84" rx="5" fill="none" stroke="#6e7681" stroke-width="2.4"/>
+<path d="M577.0 158v10M555.0 169h44" fill="none" stroke="#6e7681" stroke-width="2.4"/>
+<path d="M514 90h108" fill="none" stroke="#6e7681" stroke-width="3"/>
+<path d="M514 107h75" fill="none" stroke="#6e7681" stroke-width="3"/>
+<path d="M514 124h93" fill="none" stroke="#6e7681" stroke-width="3"/>
+<path d="M514 141h60" fill="none" stroke="#6e7681" stroke-width="3"/>
+<rect x="511" y="87" width="132" height="58" rx="3" fill="#0d1117" stroke="#ff9b8f" stroke-width="2"/>
+<text x="577.0" y="111.0" font-size="14" font-weight="700" fill="#ff9b8f" text-anchor="middle" xml:space="preserve">quiz is</text>
+<text x="577.0" y="131.0" font-size="14" font-weight="700" fill="#ff9b8f" text-anchor="middle" xml:space="preserve">paused</text>
+<path d="M666 115H714" fill="none" stroke="#5eead4" stroke-width="3"/>
+<path d="M724 115l-13-8v16z" fill="#5eead4"/>
+<text x="795.0" y="64" font-size="14" font-weight="400" fill="#9198a1" text-anchor="middle" xml:space="preserve">teacher</text>
+<rect x="740" y="74" width="110" height="84" rx="3" fill="none" stroke="#6e7681" stroke-width="2.4"/>
+<text x="752" y="97" font-size="14" font-weight="700" fill="#e6edf3" text-anchor="start" xml:space="preserve">Maya</text>
+<text x="752" y="117" font-size="14" font-weight="700" fill="#ff9b8f" text-anchor="start" xml:space="preserve">paused</text>
+<rect x="748" y="127" width="94" height="22" rx="4" fill="#5eead4"/>
+<text x="795.0" y="143" font-size="14" font-weight="700" fill="#0d1117" text-anchor="middle" xml:space="preserve">Unlock</text>
+<text x="484" y="224" font-size="16" font-weight="400" fill="#e6edf3" text-anchor="start" xml:space="preserve">The quiz stops, and the teacher sees it.</text>
+</g>
+</svg>

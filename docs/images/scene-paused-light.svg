@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 264" role="img" aria-labelledby="t">
+<title id="t">Three steps. Maya does not return within five seconds and the quiz is paused. The teacher sees this, talks to Maya and clicks Unlock. The quiz goes on a few seconds later.</title>
+<g font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,'DejaVu Sans Mono',monospace">
+<rect x="2" y="16" width="284" height="242" fill="none" stroke="#8c959f" stroke-width="1.6"/>
+<rect x="16" y="4" width="212" height="24" fill="#ffffff"/>
+<text x="24" y="22" font-size="17" font-weight="700" fill="#1f2328" text-anchor="start" xml:space="preserve">1 five seconds over</text>
+<text x="77.0" y="64" font-size="14" font-weight="400" fill="#59636e" text-anchor="middle" xml:space="preserve">student</text>
+<rect x="18" y="74" width="118" height="82" rx="5" fill="none" stroke="#8c959f" stroke-width="2.4"/>
+<path d="M77.0 156v10M55.0 167h44" fill="none" stroke="#8c959f" stroke-width="2.4"/>
+<path d="M30 90h85" fill="none" stroke="#8c959f" stroke-width="3"/>
+<path d="M30 107h59" fill="none" stroke="#8c959f" stroke-width="3"/>
+<path d="M30 124h73" fill="none" stroke="#8c959f" stroke-width="3"/>
+<path d="M30 141h47" fill="none" stroke="#8c959f" stroke-width="3"/>
+<rect x="27" y="87" width="100" height="56" rx="3" fill="#ffffff" stroke="#b42318" stroke-width="2"/>
+<text x="77.0" y="120.0" font-size="14" font-weight="700" fill="#b42318" text-anchor="middle" xml:space="preserve">paused</text>
+<path d="M141 115H159" fill="none" stroke="#0f766e" stroke-width="3"/>
+<path d="M169 115l-13-8v16z" fill="#0f766e"/>
+<text x="223.0" y="64" font-size="14" font-weight="400" fill="#59636e" text-anchor="middle" xml:space="preserve">teacher</text>
+<rect x="175" y="74" width="96" height="82" rx="3" fill="none" stroke="#8c959f" stroke-width="2.4"/>
+<text x="187" y="97" font-size="14" font-weight="700" fill="#1f2328" text-anchor="start" xml:space="preserve">Maya</text>
+<text x="187" y="117" font-size="14" font-weight="700" fill="#b42318" text-anchor="start" xml:space="preserve">paused</text>
+<path d="M187 136h72" fill="none" stroke="#8c959f" stroke-width="2" stroke-dasharray="2 5"/>
+<text x="20" y="208" font-size="16" font-weight="400" fill="#1f2328" text-anchor="start" xml:space="preserve">The questions are covered.</text>
+<text x="20" y="231" font-size="16" font-weight="400" fill="#1f2328" text-anchor="start" xml:space="preserve">The teacher sees it.</text>
+<path d="M303 147l-12-9v18z" fill="#59636e"/>
+<rect x="308" y="16" width="284" height="242" fill="none" stroke="#8c959f" stroke-width="1.6"/>
+<rect x="322" y="4" width="232" height="24" fill="#ffffff"/>
+<text x="330" y="22" font-size="17" font-weight="700" fill="#1f2328" text-anchor="start" xml:space="preserve">2 the teacher decides</text>
+<text x="383.0" y="64" font-size="14" font-weight="400" fill="#59636e" text-anchor="middle" xml:space="preserve">student</text>
+<rect x="324" y="74" width="118" height="82" rx="5" fill="none" stroke="#8c959f" stroke-width="2.4"/>
+<path d="M383.0 156v10M361.0 167h44" fill="none" stroke="#8c959f" stroke-width="2.4"/>
+<path d="M336 90h85" fill="none" stroke="#8c959f" stroke-width="3"/>
+<path d="M336 107h59" fill="none" stroke="#8c959f" stroke-width="3"/>
+<path d="M336 124h73" fill="none" stroke="#8c959f" stroke-width="3"/>
+<path d="M336 141h47" fill="none" stroke="#8c959f" stroke-width="3"/>
+<rect x="333" y="87" width="100" height="56" rx="3" fill="#ffffff" stroke="#b42318" stroke-width="2"/>
+<text x="383.0" y="120.0" font-size="14" font-weight="700" fill="#b42318" text-anchor="middle" xml:space="preserve">paused</text>
+<path d="M457 115H475" fill="none" stroke="#0f766e" stroke-width="3"/>
+<path d="M447 115l13-8v16z" fill="#0f766e"/>
+<text x="529.0" y="64" font-size="14" font-weight="400" fill="#59636e" text-anchor="middle" xml:space="preserve">teacher</text>
+<rect x="481" y="74" width="96" height="82" rx="3" fill="none" stroke="#8c959f" stroke-width="2.4"/>
+<text x="493" y="97" font-size="14" font-weight="700" fill="#1f2328" text-anchor="start" xml:space="preserve">Maya</text>
+<text x="493" y="117" font-size="14" font-weight="700" fill="#b42318" text-anchor="start" xml:space="preserve">paused</text>
+<rect x="489" y="127" width="80" height="22" rx="4" fill="#0f766e"/>
+<text x="529.0" y="143" font-size="14" font-weight="700" fill="#ffffff" text-anchor="middle" xml:space="preserve">Unlock</text>
+<text x="326" y="208" font-size="16" font-weight="400" fill="#1f2328" text-anchor="start" xml:space="preserve">Ask Maya first, then</text>
+<text x="326" y="231" font-size="16" font-weight="400" fill="#1f2328" text-anchor="start" xml:space="preserve">click Unlock.</text>
+<path d="M609 147l-12-9v18z" fill="#59636e"/>
+<rect x="614" y="16" width="284" height="242" fill="none" stroke="#8c959f" stroke-width="1.6"/>
+<rect x="628" y="4" width="201" height="24" fill="#ffffff"/>
+<text x="636" y="22" font-size="17" font-weight="700" fill="#1f2328" text-anchor="start" xml:space="preserve">3 the quiz goes on</text>
+<text x="689.0" y="64" font-size="14" font-weight="400" fill="#59636e" text-anchor="middle" xml:space="preserve">student</text>
+<rect x="630" y="74" width="118" height="82" rx="5" fill="none" stroke="#8c959f" stroke-width="2.4"/>
+<path d="M689.0 156v10M667.0 167h44" fill="none" stroke="#8c959f" stroke-width="2.4"/>
+<path d="M642 90h85" fill="none" stroke="#8c959f" stroke-width="3"/>
+<path d="M642 107h59" fill="none" stroke="#8c959f" stroke-width="3"/>
+<path d="M642 124h73" fill="none" stroke="#8c959f" stroke-width="3"/>
+<path d="M642 141h47" fill="none" stroke="#8c959f" stroke-width="3"/>
+<path d="M753 115H781" fill="none" stroke="#8c959f" stroke-width="3" stroke-dasharray="5 6"/>
+<text x="835.0" y="64" font-size="14" font-weight="400" fill="#59636e" text-anchor="middle" xml:space="preserve">teacher</text>
+<rect x="787" y="74" width="96" height="82" rx="3" fill="none" stroke="#8c959f" stroke-width="2.4"/>
+<text x="799" y="97" font-size="14" font-weight="700" fill="#1f2328" text-anchor="start" xml:space="preserve">Maya</text>
+<text x="799" y="117" font-size="14" font-weight="700" fill="#0f766e" text-anchor="start" xml:space="preserve">active</text>
+<path d="M799 136h72" fill="none" stroke="#8c959f" stroke-width="2" stroke-dasharray="2 5"/>
+<text x="632" y="208" font-size="16" font-weight="400" fill="#1f2328" text-anchor="start" xml:space="preserve">It opens again after</text>
+<text x="632" y="231" font-size="16" font-weight="400" fill="#1f2328" text-anchor="start" xml:space="preserve">a few seconds.</text>
+</g>
+</svg>

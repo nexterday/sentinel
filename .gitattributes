@@ -1,2 +1,4 @@
 docs/images/figure-1-*.svg export-ignore
 docs/images/table-*.svg export-ignore
+docs/images/overview-*.svg export-ignore
+docs/images/scene-*.svg export-ignore
